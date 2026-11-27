@@ -72,7 +72,7 @@ input[type=checkbox]{accent-color:var(--rust2);width:16px;height:16px;cursor:poi
 .news-item{padding:8px 0;border-bottom:1px dashed #322c22;font-size:11.5px;color:var(--dim)}
 .news-item:last-child{border:0}
 .news-item b{color:var(--text);display:block;font-size:12px;margin-bottom:3px}
-.news-item b i{font-style:normal;color:var(--rust3,#f07a45)}
+.news-item b i{font-style:normal;color:#f07a45}
 .news-item.cur b i{color:var(--green)}
 .menu-foot{flex:none;display:flex;align-items:center;gap:20px;padding:10px 40px;border-top:1px solid var(--line);background:rgba(13,11,8,.9);font-size:10.5px;color:var(--faint);flex-wrap:wrap}
 .st-dot{display:inline-block;width:7px;height:7px;margin-right:6px;background:var(--faint)}
@@ -550,7 +550,7 @@ function tryJoin(){const s=selServer();if(!s)return;if(!threeReady){toast('Дв�
 $('btn-join').onclick=tryJoin;$('srv-search').oninput=renderServers;$('srv-map').onchange=renderServers;$('srv-sort').onchange=()=>{sfx('ui');renderServers()};
 $('srv-fav').onclick=()=>{favOnly=!favOnly;$('srv-fav').classList.toggle('on',favOnly);sfx('ui');renderServers()};
 $('btn-reset-filters').onclick=()=>{$('srv-search').value='';$('srv-map').value='';favOnly=false;$('srv-fav').classList.remove('on');renderServers()};
-$('btn-refresh').onclick=()=>{const b=$('btn-refresh');b.classList.add('spinning');b.disabled=true;sfx('ui');setTimeout(()=>{jitter();renderServers();b.classList.remove('spinning');b.disabled=false;toast('Обновлено •.live: '+live.size,'ok')},650)};
+$('btn-refresh').onclick=()=>{const b=$('btn-refresh');b.classList.add('spinning');b.disabled=true;sfx('ui');setTimeout(()=>{jitter();renderServers();b.classList.remove('spinning');b.disabled=false;toast('Обновлено • live: '+live.size,'ok')},650)};
 setInterval(()=>{if(S.mode==='servers'){jitter();renderServers()}},12000);
 $('btn-create').onclick=()=>{sfx('ui');showOverlay('create')};$('btn-cr-cancel').onclick=()=>{sfx('ui');hideOverlays()};$('cr-bots').oninput=()=>$('cr-bots-val').textContent=$('cr-bots').value;
 $('btn-cr-go').onclick=()=>{if(!threeReady){toast('Движок ещё грузится','warn');return}const n=$('cr-name').value.trim();if(n.length<3){toast('Название: минимум 3 символа','err');return}let code;do{code='DVOR-'+randi(1000,9999)}while(allServers().some(s=>s.id===code));
@@ -789,7 +789,7 @@ const speed=Math.hypot(P.vel.x,P.vel.z),spread=w.spread*(P.ads?(P.w===3?.05:.35)
 gunTip[P.w].getWorldPosition(V.a);muzzleFlash(V.a,P.w===2?.5:.32);flashLight.intensity=2.4;P.kick+=w.recoil*rand(.7,1.2);P.shake=Math.min(.15,P.shake+.015);sfx(w.sfx,{pitch:w.pitch});
 const botDmg={},peerDmg={};let anyBot=false,anyPeer=false,headAny=false;const hitPts={};
 for(let p=0;p<w.pellets;p++){
-V.dir.copy(V.b);camera.getWorldDirection(V.dir);V.dir.addScaledVector(V.right,rand(-1,1)*spread).addScaledVector(V.up,rand(-1,1)*spread).normalize();
+camera.getWorldDirection(V.dir);V.dir.addScaledVector(V.right,rand(-1,1)*spread).addScaledVector(V.up,rand(-1,1)*spread).normalize();
 V.o.copy(camera.position);let bt=120,hit=null;const wt=rayWorld(V.o,V.dir,120);if(wt<bt){bt=wt;hit={t:'w'}}
 bots.forEach((b,i)=>{if(b.dead)return;const bb={x0:b.pos.x-.42,y0:b.pos.y,z0:b.pos.z-.42,x1:b.pos.x+.42,y1:b.pos.y+.98,z1:b.pos.z+.42},hb={x0:b.pos.x-.28,y0:b.pos.y+.98,z0:b.pos.z-.28,x1:b.pos.x+.28,y1:b.pos.y+1.5,z1:b.pos.z+.28};const t1=rayBox(V.o.x,V.o.y,V.o.z,V.dir.x,V.dir.y,V.dir.z,bb),t2=rayBox(V.o.x,V.o.y,V.o.z,V.dir.x,V.dir.y,V.dir.z,hb),t=Math.min(t1,t2);if(t<bt){bt=t;hit={t:'b',i,head:t2<=t1}}});
 Net.peers.forEach(pp=>{if(!pp.ready||pp.hideT>0)return;const bb={x0:pp.pos.x-.42,y0:pp.pos.y,z0:pp.pos.z-.42,x1:pp.pos.x+.42,y1:pp.pos.y+1.75,z1:pp.pos.z+.42};const t=rayBox(V.o.x,V.o.y,V.o.z,V.dir.x,V.dir.y,V.dir.z,bb);if(t<bt){bt=t;hit={t:'p',p:pp}}});
@@ -927,7 +927,7 @@ if(S.server.mine)sysChat('вы СОЗДАТЕЛЬ — двор анонсиру�
 if(botsCfg.hard)sysChat('ХАРДКОР: урон ×1.6, без регена');if(botsCfg.sandbox)sysChat('SANDBOX: ∞ патроны, мирные боты');if(botsCfg.ffa)sysChat('АНАРХИЯ: все против всех');
 startShopWindow();lastAct=performance.now();afkWarn=false;
 if(isMobile()){awaitLock=false;$('lock-hint').classList.add('hidden');if(innerHeight>innerWidth){$('rotate-hint').classList.remove('hidden');setTimeout(()=>$('rotate-hint').classList.add('hidden'),4500)}$('hint-move').style.opacity='0'}
-else{awaitLock=true;$('lock-hint').classList.remove('hidden');$('hint-move').style.opacity='1';setTimeout(()=>$('hint-move').style.opacity='0'},8000)}
+else{awaitLock=true;$('lock-hint').classList.remove('hidden');$('hint-move').style.opacity='1';setTimeout(()=>$('hint-move').style.opacity='0',8000)}
 S.joinT=performance.now()}
 function leaveGame(dest){netDisconnect();closeChat();hideOverlays();if(EDT.on){EDT.on=false;document.body.classList.remove('editing');$('ed-bar').classList.add('hidden')}
 if(document.pointerLockElement===canvas){expectUnlock=true;document.exitPointerLock()}
@@ -1022,4 +1022,4 @@ if(window.THREE&&window.__threeLoaded)boot();
 })();
 </script>
 </body>
-                                                                          </html>
+  </html>
